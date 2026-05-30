@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강서윤 | 언양고 정보동아리</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Pretendard-like Sans and Fira Code for Terminal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        cyber: {
+                            purple: '#a855f7',
+                            cyan: '#06b6d4',
+                            green: '#22c55e',
+                            dark: '#0f172a',
+                            darker: '#020617',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #312e81;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+        .glassmorphism {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-cyber-darker text-slate-100 font-sans selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 glassmorphism transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center">
+        <a href="#" class="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-cyber-purple to-cyber-cyan">
+            KANG SEOYUN
+        </a>
+        <nav class="hidden md:flex space-x-8 text-sm font-medium">
+            <a href="#home" class="hover:text-brand-500 transition-colors">홈</a>
+            <a href="#about" class="hover:text-brand-500 transition-colors">프로필</a>
+            <a href="#terminal" class="hover:text-cyber-green transition-colors">서윤 터미널</a>
+            <a href="#dokdo" class="text-cyber-cyan hover:underline transition-all">독도 지킴이</a>
+            <a href="#quiz" class="hover:text-brand-500 transition-colors">서윤 퀴즈</a>
+        </nav>
+        <div class="md:hidden">
+            <button id="mobile-menu-btn" class="text-slate-100 hover:text-brand-500 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-cyber-darker bg-opacity-95 pt-24 px-6 flex flex-col space-y-6 text-xl">
+        <a href="#home" class="mobile-link text-slate-100 hover:text-brand-500">홈</a>
+        <a href="#about" class="mobile-link text-slate-100 hover:text-brand-500">프로필</a>
+        <a href="#terminal" class="mobile-link text-slate-100 hover:text-cyber-green">서윤 터미널</a>
+        <a href="#dokdo" class="mobile-link text-cyber-cyan font-bold">독도 지킴이 🇰🇷</a>
+        <a href="#quiz" class="mobile-link text-slate-100 hover:text-brand-500">서윤 퀴즈</a>
+    </div>
+
+    <!-- Main Content Grid / Hero -->
+    <main class="relative min-h-screen pt-24 flex flex-col items-center justify-center overflow-hidden">
+        <!-- Floating Ambient Gradients -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600 rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyber-purple rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-pulse-slow" style="animation-delay: 1.5s;"></div>
+
+        <section id="home" class="relative max-w-6xl w-full mx-auto px-6 py-12 md:py-24 flex flex-col lg:flex-row items-center justify-between gap-12">
+            <!-- Left: Intro & Visual Badges -->
+            <div class="flex-1 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 bg-slate-900 border border-slate-800 rounded-full py-1 px-4 text-xs font-semibold tracking-wide text-brand-100">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                    </span>
+                    <span>언양고등학교 1학년 | 정보동아리</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-none text-slate-100">
+                    안녕하세요, <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-cyber-purple to-cyber-cyan">
+                        강서윤
+                    </span>입니다!
+                </h1>
+
+                <p class="text-slate-400 text-lg md:text-xl font-normal max-w-2xl leading-relaxed">
+                    미래의 IT 생태계를 이끌어갈 정보 보안 & 개발 꿈나무 🌳 <br>
+                    언양고등학교 정보동아리에서 다양한 기술을 탐구하며 재미있는 디지털 세상을 창조하고 있습니다.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#terminal" class="bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-500 hover:to-brand-600 text-white font-semibold py-3 px-6 rounded-xl transition-all transform hover:-translate-y-0.5 shadow-lg shadow-brand-500/20">
+                        서윤 터미널 실행하기
+                    </a>
+                    <a href="#dokdo" class="bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-semibold py-3 px-6 rounded-xl transition-all">
+                        독도 사랑 프로젝트 🇰🇷
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Cyber Card -->
+            <div class="flex-1 w-full max-w-md">
+                <div class="glassmorphism p-6 rounded-2xl relative group overflow-hidden">
+                    <div class="absolute -inset-px bg-gradient-to-r from-brand-500 to-cyber-cyan rounded-2xl opacity-10 group-hover:opacity-30 transition-opacity duration-500"></div>
+                    <div class="relative z-10 space-y-6">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-mono text-cyber-cyan">STUDENT_ID: #2026_SEO_YUN</span>
+                            <span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 text-[10px] font-mono px-2 py-0.5 rounded">INFO_CLUB</span>
+                        </div>
+
+                        <!-- Mini Avatar Concept -->
+                        <div class="flex items-center space-x-4">
+                            <div class="relative">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-brand-500 to-cyber-purple flex items-center justify-center text-3xl font-bold shadow-lg shadow-brand-500/30">
+                                    💻
+                                </div>
+                                <span class="absolute bottom-0 right-0 w-4 h-4 bg-cyber-green border-2 border-slate-950 rounded-full"></span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-100">강서윤</h3>
+                                <p class="text-xs text-slate-400">Eonyang High School 1st Grader</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 pt-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">학력</span>
+                                <span class="text-slate-200">울산 언양고등학교 (1학년)</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">소속 동아리</span>
+                                <span class="text-slate-200 font-semibold text-brand-100">정보동아리 (IT & Coding)</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">주요 관심사</span>
+                                <span class="text-slate-200 text-right">알고리즘, 웹개발, 독도 수호</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar / Interest Level -->
+                        <div class="space-y-2 pt-2">
+                            <div class="flex justify-between text-xs font-mono text-slate-400">
+                                <span>CODING POWER</span>
+                                <span class="text-brand-500">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                                <div class="bg-gradient-to-r from-brand-500 to-cyber-purple h-full rounded-full transition-all duration-1000" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Section: About & Club Activity -->
+    <section id="about" class="py-24 px-6 md:px-12 bg-slate-950/50 border-y border-slate-900 relative">
+        <div class="max-w-6xl w-full mx-auto">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold">ABOUT SE-OYUN</h2>
+                <p class="text-slate-400 max-w-lg mx-auto">언양고 정보동아리 소속이자 끊임없이 성장 중인 서윤이의 활동을 소개합니다!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Activity Card 1 -->
+                <div class="glassmorphism p-6 rounded-2xl hover:scale-[1.02] transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-500 text-2xl mb-4">
+                        💡
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">창의적 알고리즘 탐구</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        정보동아리에서 다양한 프로그래밍 언어를 접하고, 문제 해결을 위한 최적의 알고리즘을 설계하는 탐구에 매진하고 있습니다.
+                    </p>
+                </div>
+
+                <!-- Activity Card 2 -->
+                <div class="glassmorphism p-6 rounded-2xl hover:scale-[1.02] transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-cyber-purple/10 flex items-center justify-center text-cyber-purple text-2xl mb-4">
+                        🌐
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">인터랙티브 웹 구현</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        사용자와 직접 교감할 수 있는 인터랙티브 프론트엔드에 흥미가 많습니다. 아이디어를 코드로 변환해 생동감 넘치게 만듭니다.
+                    </p>
+                </div>
+
+                <!-- Activity Card 3 -->
+                <div class="glassmorphism p-6 rounded-2xl hover:scale-[1.02] transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-cyber-cyan/10 flex items-center justify-center text-cyber-cyan text-2xl mb-4">
+                        🇰🇷
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">디지털 독도 알리미</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        인터넷을 통해 우리 땅 독도의 소중함을 국내외에 널리 전파하는 웹 문화를 실천합니다. 서윤이의 추천 웹 페이지를 확인하세요!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Special Interactive Terminal -->
+    <section id="terminal" class="py-24 px-6 md:px-12 relative">
+        <div class="max-w-4xl w-full mx-auto">
+            <div class="text-center space-y-4 mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold font-mono text-cyber-green">&gt; SEOYUN_SHELL</h2>
+                <p class="text-slate-400">서윤이의 맞춤형 가상 터미널입니다. 명령어를 입력해서 소통해보세요!</p>
+            </div>
+
+            <!-- Terminal Widget -->
+            <div class="bg-cyber-dark border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
+                <!-- Mac-like top bar -->
+                <div class="bg-slate-900 px-4 py-3 flex items-center justify-between border-b border-slate-800">
+                    <div class="flex space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500">guest@seoyun-terminal: ~</span>
+                    <div class="w-12"></div>
+                </div>
+
+                <!-- Terminal Body -->
+                <div id="terminal-body" class="p-6 h-[320px] overflow-y-auto font-mono text-sm space-y-3 text-slate-300">
+                    <div>
+                        <span class="text-cyber-green">Welcome to Seoyun's Terminal (V1.0)</span><br>
+                        <span class="text-slate-500">도움말이 필요하시면 <strong class="text-cyber-purple">help</strong>를 입력하세요.</span>
+                    </div>
+                    <div id="terminal-history" class="space-y-3">
+                        <!-- Command outputs will be printed here -->
+                    </div>
+                </div>
+
+                <!-- Terminal Input -->
+                <div class="bg-slate-950 p-4 border-t border-slate-800 flex items-center space-x-2 font-mono text-sm">
+                    <span class="text-cyber-cyan">guest@seoyun:~$</span>
+                    <input type="text" id="terminal-input" class="bg-transparent border-none outline-none flex-1 text-slate-100 focus:ring-0" placeholder="명령어를 입력하세요..." autofocus autocomplete="off">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Dokdo Special Link Campaign -->
+    <section id="dokdo" class="py-24 px-6 md:px-12 bg-gradient-to-b from-slate-950 to-slate-900 border-t border-slate-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <!-- Grid wave simulation -->
+            <div class="absolute inset-0" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 24px 24px;"></div>
+        </div>
+        <div class="max-w-4xl w-full mx-auto relative z-10 text-center space-y-8">
+            <div class="inline-flex items-center space-x-2 bg-blue-950 border border-blue-800 rounded-full py-1 px-4 text-xs font-semibold tracking-wide text-blue-200">
+                <span>🇰🇷 아름다운 우리 영토, 독도</span>
+            </div>
+
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight leading-tight">
+                독도는 <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">우리 땅, 대한민국의 영토</span>입니다.
+            </h2>
+
+            <p class="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                강서윤이 강력 추천하고 공유하는 독도 사랑 페이지에 방문해보세요! <br>
+                독도의 아름다운 정보와 역사, 가치를 지키기 위한 우리의 마음을 나눌 수 있습니다.
+            </p>
+
+            <!-- Enhanced Link Card -->
+            <div class="max-w-md mx-auto p-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-2xl shadow-xl shadow-blue-500/10">
+                <div class="bg-slate-950 p-6 rounded-[14px] text-center space-y-4">
+                    <div class="text-3xl">🌊</div>
+                    <h3 class="text-xl font-bold text-slate-100">DOKDO-E9QF PROJECT</h3>
+                    <p class="text-sm text-slate-400">서윤이가 강력 추천하는 동해의 진주, 독도 스페셜 웹 사이트</p>
+                    <a href="https://dokdo-e9qf.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-block w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md">
+                        독도 사이트 바로가기 &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Interactive Quiz -->
+    <section id="quiz" class="py-24 px-6 md:px-12 relative">
+        <div class="max-w-xl w-full mx-auto">
+            <div class="text-center space-y-4 mb-10">
+                <h2 class="text-3xl font-bold">강서윤 탐구 생활 퀴즈!</h2>
+                <p class="text-slate-400">정보 부원 서윤이에 대해 얼마나 알고 계신가요?</p>
+            </div>
+
+            <!-- Quiz Card -->
+            <div id="quiz-container" class="glassmorphism p-8 rounded-2xl shadow-xl border border-slate-800">
+                <!-- Question Section -->
+                <div id="quiz-question-container">
+                    <span id="quiz-step" class="text-xs font-mono text-brand-500">QUESTION 1 of 3</span>
+                    <h3 id="quiz-question" class="text-xl font-bold mt-2 mb-6">강서윤이 소속해있는 고등학교는 어디일까요?</h3>
+                    
+                    <div class="space-y-3" id="quiz-options">
+                        <!-- Options generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Quiz Result Section (Hidden by default) -->
+                <div id="quiz-result-container" class="hidden text-center space-y-6">
+                    <div class="text-5xl">🎉</div>
+                    <h3 class="text-2xl font-bold text-slate-100">퀴즈 완료!</h3>
+                    <p id="quiz-score" class="text-slate-300 text-lg">점수 계산 중...</p>
+                    <button onclick="resetQuiz()" class="bg-brand-600 hover:bg-brand-500 text-white font-bold py-2 px-6 rounded-xl transition-colors">
+                        다시 도전하기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-950 border-t border-slate-900 text-center space-y-4">
+        <p class="text-slate-500 text-sm">&copy; 2026 Eonyang High School - Kang Seoyun. All rights reserved.</p>
+        <p class="text-xs text-slate-600">본 사이트는 정보동아리 소속 강서윤을 소개하기 위해 기획/디자인 되었습니다.</p>
+    </footer>
+
+    <!-- Custom Floating Alert Message Component -->
+    <div id="custom-alert" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border-l-4 border-brand-500 text-slate-200 px-6 py-4 rounded-r-lg shadow-xl flex items-center space-x-3">
+            <span id="alert-icon">💡</span>
+            <span id="alert-message">메시지 내용</span>
+        </div>
+    </div>
+
+    <!-- JavaScript For Interactivity -->
+    <script>
+        // --- 1. Mobile Menu Toggle ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- 2. Custom Alert system (Instead of alert()) ---
+        function showAlert(message, icon = '💡') {
+            const alertBox = document.getElementById('custom-alert');
+            const alertMsg = document.getElementById('alert-message');
+            const alertIcon = document.getElementById('alert-icon');
+            
+            alertMsg.innerText = message;
+            alertIcon.innerText = icon;
+            
+            alertBox.classList.remove('translate-y-20', 'opacity-0');
+            alertBox.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                alertBox.classList.remove('translate-y-0', 'opacity-100');
+                alertBox.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- 3. Terminal Emulator Logic ---
+        const terminalHistory = document.getElementById('terminal-history');
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalBody = document.getElementById('terminal-body');
+
+        const commands = {
+            'help': '사용 가능한 명령어:<br>- <span class="text-cyber-purple">about</span>: 서윤이에 대한 자세한 설명<br>- <span class="text-cyber-purple">club</span>: 정보동아리 활동 소개<br>- <span class="text-cyber-purple">dokdo</span>: 독도 웹 사이트 오픈 안내<br>- <span class="text-cyber-purple">clear</span>: 터미널 비우기',
+            'about': '이름: 강서윤<br>소속: 언양고등학교 1학년<br>특징: 뛰어난 정보보안 기술력 탐구 정신과 넘치는 창의성 탑재. AI시대 리더가 되기 위해 매일 성장 중!',
+            'club': '언양고 정보동아리는 파이썬, C, 자바 등 컴퓨터 프로그래밍 스터디와 인공지능 탐구 프로젝트를 주도적으로 진행하는 IT 동아리입니다. 서윤이가 적극적으로 참여하고 있습니다.',
+            'dokdo': '🇰🇷 독도 지킴이 링크: <a href="https://dokdo-e9qf.vercel.app/" target="_blank" class="text-cyber-cyan underline">https://dokdo-e9qf.vercel.app/</a><br>위 링크를 직접 클릭하거나, 사이트의 독도 지킴이 섹션에서 이동하실 수 있습니다.',
+            'clear': ''
+        };
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const query = terminalInput.value.trim().toLowerCase();
+                if (!query) return;
+
+                // Add input history
+                const userLine = document.createElement('div');
+                userLine.innerHTML = `<span class="text-cyber-cyan">guest@seoyun:~$</span> <span class="text-white">${terminalInput.value}</span>`;
+                terminalHistory.appendChild(userLine);
+
+                // Add response
+                const responseLine = document.createElement('div');
+                if (query === 'clear') {
+                    terminalHistory.innerHTML = '';
+                } else if (commands[query]) {
+                    responseLine.innerHTML = commands[query];
+                    terminalHistory.appendChild(responseLine);
+                } else {
+                    responseLine.innerHTML = `<span class="text-red-500">알 수 없는 명령어: "${query}"</span><br>도움말이 필요하시면 <strong class="text-cyber-purple">help</strong>를 입력하세요.`;
+                    terminalHistory.appendChild(responseLine);
+                }
+
+                terminalInput.value = '';
+                // Auto-scroll to bottom
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+            }
+        });
+
+        // --- 4. Interactive Quiz System ---
+        const quizData = [
+            {
+                question: "강서윤이 다니고 있는 고등학교 이름은 무엇일까요?",
+                options: ["울산고등학교", "언양고등학교", "삼남고등학교", "정보과학고등학교"],
+                answer: 1 // 언양고등학교
+            },
+            {
+                question: "서윤이가 활발하게 소속되어 참여 중인 고등학교 내 동아리는?",
+                options: ["댄스동아리", "독서동아리", "정보동아리", "화학실험동아리"],
+                answer: 2 // 정보동아리
+            },
+            {
+                question: "서윤이가 독도를 소개하기 위해 함께 기재한 특별 링크의 이름은?",
+                options: ["dokdo-e9qf.vercel.app", "tokyo-island.jp", "love-dokdo.co.kr", "east-sea.org"],
+                answer: 0 // dokdo-e9qf.vercel.app
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizData.length) {
+                showQuizResult();
+                return;
+            }
+
+            const currentData = quizData[currentQuestionIndex];
+            document.getElementById('quiz-step').innerText = `QUESTION ${currentQuestionIndex + 1} OF ${quizData.length}`;
+            document.getElementById('quiz-question').innerText = currentData.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            currentData.options.forEach((option, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-medium py-3 px-5 rounded-xl transition-all flex items-center justify-between";
+                btn.innerHTML = `<span>${option}</span> <span class="opacity-0 group-hover:opacity-100">&rarr;</span>`;
+                btn.onclick = () => selectAnswer(idx);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            const currentData = quizData[currentQuestionIndex];
+            if (selectedIndex === currentData.answer) {
+                score++;
+                showAlert("정답입니다! 🌟", "🎉");
+            } else {
+                showAlert(`아쉬워요! 정답은 [${currentData.options[currentData.answer]}] 입니다.`, "❌");
+            }
+
+            currentQuestionIndex++;
+            setTimeout(loadQuestion, 1000);
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-question-container').classList.add('hidden');
+            const resultContainer = document.getElementById('quiz-result-container');
+            resultContainer.classList.remove('hidden');
+
+            const percent = Math.round((score / quizData.length) * 100);
+            let evaluation = "";
+            if (percent === 100) {
+                evaluation = "당신은 강서윤의 공식 절친이시군요! 최고의 파트너입니다! 💖";
+            } else if (percent >= 50) {
+                evaluation = "서윤이에 대해 꽤 많이 아시는군요! 고마운 동료입니다. 😊";
+            } else {
+                evaluation = "이번 기회에 서윤이와 더 친해져 보시는 건 어떨까요? 👍";
+            }
+
+            document.getElementById('quiz-score').innerHTML = `<strong>${score} / ${quizData.length} 문제 정답!</strong><br><span class="text-sm text-slate-400 block mt-2">${evaluation}</span>`;
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-question-container').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Initialize Web App
+        window.onload = function() {
+            loadQuestion();
+            showAlert("서윤이의 정보동아리용 포트폴리오에 오신 것을 환영해요!", "👋");
+        };
+    </script>
+</body>
+</html>
